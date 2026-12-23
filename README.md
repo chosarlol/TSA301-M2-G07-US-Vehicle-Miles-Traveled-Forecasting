@@ -12,7 +12,7 @@ A transport planner or road agency needs a 12-month-ahead estimate of road trave
 |Sreng Thormiteytechosar|chosarlol|Data lead|
 | (member 2) | (username) | EDA lead |
 | (member 3) | (username) | Baseline lead |
-| (member 4) | (username) | Modelling lead |
+| (member 4) | (Meu panharathanak) | Modelling lead |
 | (member 5) | (username) | Evaluation lead |
 | (member 6) | (username) | GitHub and documentation lead |
 
