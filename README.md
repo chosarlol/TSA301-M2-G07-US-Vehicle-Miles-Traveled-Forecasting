@@ -1,24 +1,28 @@
-# TSA301 — [Project title]
+# TSA301 — Forecasting Monthly US Vehicle Miles Traveled
 
 DSE Year 3 — M2 | Group [G07]
 
-Project Scaffold v6 (assessed work only) — companion to the TSA301 Final Project Guide v5 (9 December 2026). Replace bracketed text with your own project information.
+Project Scaffold v6 (assessed work only) — companion to the TSA301 Final Project Guide v5 (9 December 2026).
 
 ## Project overview
-[Real-world decision, problem, intended user and objective]
+A transport planner or road agency needs a 12-month-ahead estimate of road travel demand (vehicle miles traveled) to support planning. This project compares forecasting methods on monthly US data, using chronological validation.
 
 ## Team
 | Name | GitHub username | Primary responsibility |
-|Sreng Thormiteytechosar|chosarlol|---|
-| ... | ... | ... |
+|Sreng Thormiteytechosar|chosarlol|Data lead|
+| (member 2) | (username) | EDA lead |
+| (member 3) | (username) | Baseline lead |
+| (member 4) | (username) | Modelling lead |
+| (member 5) | (username) | Evaluation lead |
+| (member 6) | (username) | GitHub and documentation lead |
 
 ## Data and forecasting task
-- Source, licence and access date:
-- Time index, units and frequency:
-- Target variable:
-- Forecast horizon (number of periods):
-- Expected use of forecast:
-- Data quality and limitations:
+- Source, licence and access date: FRED (U.S. Federal Highway Administration), https://fred.stlouisfed.org/series/TRFVOLUSM227NFWA, accessed (date)
+- Time index, units and frequency: monthly, millions of miles
+- Target variable: monthly vehicle miles traveled
+- Forecast horizon (number of periods): 12 months
+- Expected use of forecast: road travel demand planning
+- Data quality and limitations: (fill in after your checks, e.g. COVID-19 drop in 2020)
 
 ## Methodology
 [EDA, preprocessing, baseline, selected model(s), chronological validation and leakage safeguards. Explain changes as you learn.]
