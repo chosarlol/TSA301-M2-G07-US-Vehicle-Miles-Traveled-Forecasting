@@ -9,12 +9,13 @@ A transport planner or road agency needs a 12-month-ahead estimate of road trave
 
 ## Team
 | Name | GitHub username | Primary responsibility |
-|Sreng Thormiteytechosar|chosarlol|Data lead|
-| (member 2) | (username) | EDA lead |
-| (member 3) | (username) | Baseline lead |
-| (member 4) | (Meu panharathanak) | Modelling lead |
-| (member 5) | (username) | Evaluation lead |
-| (member 6) | (username) | GitHub and documentation lead |
+| Sreng Thormiteytechosar | chosarlol | Data lead |
+| Eng Soeunphirak | esphirak | EDA lead |
+| Eang Leangseang | seangcha | Baseline lead |
+| Meu Panharathanak | meupanharathanak | Modelling lead |
+| Seng kimhour | KimhourSeng | Evaluation lead |
+| Sov Kenpagna | sovkenpagna-cmyk | GitHub and documentation lead |
+
 
 ## Data and forecasting task
 - Source, licence and access date: FRED (U.S. Federal Highway Administration), https://fred.stlouisfed.org/series/TRFVOLUSM227NFWA, accessed (date)
