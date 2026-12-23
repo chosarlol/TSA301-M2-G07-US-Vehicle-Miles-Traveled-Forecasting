@@ -7,13 +7,15 @@ Project Scaffold v6 (assessed work only) — companion to the TSA301 Final Proje
 ## Project overview
 A transport planner or road agency needs a 12-month-ahead estimate of road travel demand (vehicle miles traveled) to support planning. This project compares forecasting methods on monthly US data, using chronological validation.
 
+
 ## Team
 | Name | GitHub username | Primary responsibility |
+|---|---|---|
 | Sreng Thormiteytechosar | chosarlol | Data lead |
 | Eng Soeunphirak | esphirak | EDA lead |
 | Eang Leangseang | seangcha | Baseline lead |
 | Meu Panharathanak | meupanharathanak | Modelling lead |
-| Seng kimhour | KimhourSeng | Evaluation lead |
+| Seng Kimhour | KimhourSeng | Evaluation lead |
 | Sov Kenpagna | sovkenpagna-cmyk | GitHub and documentation lead |
 
 
