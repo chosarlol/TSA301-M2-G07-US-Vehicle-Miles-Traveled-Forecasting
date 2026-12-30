@@ -5,6 +5,9 @@
 - [Forecasting: Principles and Practice (3rd ed.)](https://otexts.com/fpp3/toolbox.html): Hyndman & Athanasopoulos: baseline methods, evaluation and time series cross-validation.
 - [Statsmodels - exponential smoothing](https://www.statsmodels.org/stable/examples/notebooks/generated/exponential_smoothing.html): SES and Holt examples in Python.
 
+- TSA301 class slides, 23 December 2026, *From AR and MA to ARIMA and SARIMA*: differencing, model orders and the example models we used.
+- [Statsmodels - SARIMAX](https://www.statsmodels.org/stable/generated/statsmodels.tsa.statespace.sarimax.SARIMAX.html): the ARIMA and SARIMA implementation.
+
 ## Other course resources
 - [NASA POWER - weather and solar data](https://power.larc.nasa.gov/data-access-viewer/): Choose a location, dates and frequency; verify units and missing data.
 - [World Bank - commodity prices](https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/world-bank-commodities-price-data-the-pink-sheet): Look for historical monthly series, not only the latest report.

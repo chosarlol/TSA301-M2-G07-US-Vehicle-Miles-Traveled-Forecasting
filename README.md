@@ -3,12 +3,12 @@
 DSE Year 3 — M2 | Group G07
 
 ## Project overview
-A transport planner or road agency needs a 12-month-ahead estimate of road travel demand (vehicle miles traveled, VMT) to support planning. This project compares nine simple forecasting methods on monthly US data using chronological, rolling-origin validation, tests the chosen method once on held-out data, and forecasts October 2026 to September 2027.
+A transport planner or road agency needs a 12-month-ahead estimate of road travel demand (vehicle miles traveled, VMT) to support planning. This project compares 12 forecasting methods, including ARIMA and SARIMA, on monthly US data using chronological, rolling-origin validation, tests the chosen method once on held-out data, and forecasts October 2026 to September 2027.
 
 **Main results**
-- **Forecast:** 3,386,179 million miles over the 12 months, 1.49% above the previous 12 months.
-- **Selected method:** seasonal naive plus a 5-year drift, chosen by a rule fixed before the results were computed.
-- **Main caution:** on the held-out test the selected method ranked 6th of 9 and ran too high. Treat the forecast as near the top of the plausible range.
+- **Forecast:** 3,338,931 million miles over the 12 months, 0.08% above the previous 12 months.
+- **Selected method:** SARIMA(1,0,0)(0,1,0)₁₂, with the lowest average validation error. It ranked 2nd of 12 on the test period.
+- **Main caution:** the model has no lasting growth term, so it tends to forecast slightly too low.
 
 ## Team
 | Name | GitHub username | Primary responsibility |
@@ -51,10 +51,15 @@ Notebooks 01 to 05 all use this split.
 | `ses_raw` | Simple exponential smoothing (SES) on the raw series |
 | `ses_deseason`, `ses_deseason_30y` | SES after removing seasonality, with indices from all history or the last 30 years |
 | `holt_damped_deseason` | Holt's damped trend on the deseasonalized series |
+| `arima_110` | ARIMA(1,1,0): regular difference, no seasonal part |
+| `sarima_100_010` | SARIMA(1,0,0)(0,1,0)₁₂: seasonal difference and one AR term |
+| `sarima_011_011` | SARIMA(0,1,1)(0,1,1)₁₂: both differences and two MA terms |
 
 **Validation and selection.** Notebook 05 repeats the 12-month forecast from 229 monthly origins (2005-09 to 2024-09) and refits every model each time. The rule was to pick the lowest mean MAE over the 194 origins whose target months do not overlap January 2020 to December 2021. The choice was then frozen and evaluated on the test period.
 
-**Leakage safeguards.** There is no shuffling, and seasonal indices, drift and smoothing parameters use only data up to each origin.
+**Two versions.** The first version compared nine models without ARIMA and SARIMA, and evaluated its choice (5-year drift, 6th of 9) on the test period. After ARIMA and SARIMA were taught on 23 December 2026, we added three models with orders fixed in advance and applied the same rule. The test period had therefore been seen once before the final selection.
+
+**Leakage safeguards.** There is no shuffling, and seasonal indices, drift, smoothing and ARIMA/SARIMA parameters use only data up to each origin.
 
 **Metrics.** MAE (primary) and RMSE, in millions of miles.
 
@@ -63,7 +68,9 @@ All errors are in millions of miles. Bias is forecast minus actual, so a positiv
 
 | Model | Validation MAE | Validation RMSE | Test MAE | Test RMSE | Test bias |
 |---|---:|---:|---:|---:|---:|
-| **Seasonal naive + 5y drift (selected)** | **3,557.7** | **4,148.2** | **4,566.7** | **5,022.5** | **+4,532.7** |
+| **SARIMA(1,0,0)(0,1,0)₁₂ (selected)** | **3,541.2** | **4,076.2** | **1,880.2** | **2,345.8** | **−486.1** |
+| SARIMA(0,1,1)(0,1,1)₁₂ | 3,551.4 | 4,199.1 | 2,412.5 | 2,811.0 | +484.0 |
+| Seasonal naive + 5y drift | 3,557.7 | 4,148.2 | 4,566.7 | 5,022.5 | +4,532.7 |
 | Seasonal naive + 3y drift | 3,633.9 | 4,224.2 | 2,596.0 | 2,925.0 | +1,968.5 |
 | Seasonal naive + 10y drift | 3,659.2 | 4,241.0 | 1,753.0 | 2,248.6 | +613.1 |
 | Seasonal naive | 3,750.2 | 4,286.4 | 2,008.3 | 2,578.8 | −1,403.5 |
@@ -71,36 +78,37 @@ All errors are in millions of miles. Bias is forecast minus actual, so a positiv
 | Holt damped, deseasonalized | 6,023.8 | 7,164.6 | 3,470.3 | 4,198.0 | +504.7 |
 | SES deseasonalized | 6,046.4 | 7,173.9 | 3,449.9 | 4,149.1 | +386.2 |
 | SES on raw series | 16,434.0 | 20,090.7 | 13,491.7 | 17,468.1 | +5,095.7 |
+| ARIMA(1,1,0) | 16,535.4 | 20,209.4 | 13,412.9 | 17,349.4 | +4,896.1 |
 | Naive | 17,157.8 | 20,971.1 | 13,760.8 | 16,787.5 | +1,628.3 |
 
 Validation is the mean over 194 rolling origins. Test is one forecast from September 2025.
 
 **What the results show**
-- **Seasonality matters most.** Models that ignore it have more than twice the error of every model that includes it.
-- **One origin is not enough to rank models.** From the single origin 2024-09, deseasonalized SES had a slightly lower MAE than seasonal naive (3,765.0 against 4,091.9) but a higher RMSE (4,630.6 against 4,531.9). Over 194 origins it was clearly worse.
-- **The selection margin was thin.** The chosen model had 5.1% lower mean MAE than seasonal naive and beat it at 54.6% of origins. The windows overlap, so this is weak evidence. With COVID windows included, the 10-year drift ranks first.
-- **The selected model did worse on the test than seasonal naive.** Its 5-year drift was estimated largely from the COVID recovery (+5,936 per month), so it forecast too high in 11 of 12 months. Its average test error was still about 1.6% of monthly travel.
-
-We did not change the selection after seeing the test result, because that would mean tuning on the test data.
+- **Seasonality matters most.** Models that ignore it, including ARIMA(1,1,0), have more than twice the error of every model that includes it.
+- **SARIMA(1,0,0)(0,1,0)₁₂ is first in validation.** It has the lowest MAE and RMSE, beats seasonal naive at 72.2% of origins, and stays first when COVID windows are included.
+- **The lead is narrow.** The first three models are within 0.5% on mean MAE, and the validation windows overlap.
+- **It held up on the test.** Its MAE of 1,880.2 is about 0.7% of monthly travel. Only the 10-year drift was lower, and we did not switch to it, because that would mean tuning on the test data.
+- **The test is not fully independent**, because we had seen this period in the first version. New months of data are needed for that.
 
 ## Final forecast and decision support
-Notebook 06 applies the frozen method to all 681 months.
+Notebook 06 refits the frozen model on all 681 months.
 
 | October 2026 to September 2027 | Millions of miles |
 |---|---:|
-| 12-month total | 3,386,179 |
+| 12-month total | 3,338,931 |
 | Previous 12 months (actual) | 3,336,332 |
-| Busiest month (July 2027) | 301,843 |
-| Quietest month (February 2027) | 249,022 |
-| Average width of the 80% interval | 10,169 |
+| Busiest month (July 2027) | 297,712 |
+| Quietest month (February 2027) | 245,041 |
+| Average width of the 80% interval | 9,935 |
 
-- **Uncertainty:** the 80% and 95% intervals come from the method's own validation errors at each horizon step. They describe normal conditions and exclude COVID-scale shocks.
-- **Known bias:** this forecast adds a drift of +4,154 per month, still measured partly over the COVID recovery. The 5-year window gives the highest total of all windows tried. A 10-year window gives about 32,000 million miles (1.0%) less.
-- **Use it for:** national capacity, maintenance and budget planning, and timing work around the February low and the July to August peak.
+- **How it works:** each forecast is the same month last year plus a fading share of the latest year-on-year change.
+- **Uncertainty:** the 80% and 95% intervals come from the model's own validation errors at each horizon step. They describe normal conditions and exclude COVID-scale shocks.
+- **Known bias:** the model tends to run low, by 1,678 per month on average in validation and 486 on the test. The other leading models give totals between 0.00% and 1.49% above the previous 12 months.
+- **Use it for:** national capacity, maintenance and budget planning, and timing work around the February low and the July peak.
 - **Do not use it for:** a specific road, state or vehicle type, or for congestion.
-- **Assumptions:** the seasonal pattern stays similar, growth resembles the last five years, and there is no major shock or data revision.
+- **Assumptions:** the seasonal pattern stays similar, there is no strong new growth or decline, and there is no major shock or data revision.
 
-**Next improvements:** re-estimate drift on a COVID-free window and validate it with a new held-out period; compare seasonal ARIMA once it has been taught; test whether the seasonal pattern is changing.
+**Next improvements:** check the forecast against new months; compare a SARIMA model with a growth term; test whether the seasonal pattern is changing.
 
 ## Repository setup and reproduction
 ```sh
@@ -118,7 +126,7 @@ Tested with Python 3.14.0, pandas 2.3.3, numpy 2.3.5, matplotlib 3.10.8 and stat
 | [01_data_exploration](notebooks/01_data_exploration.ipynb) | Data checks, trend, seasonality, COVID-19 | A3.1 |
 | [02_data_preparation](notebooks/02_data_preparation.ipynb) | Preparation and split | A3.2 |
 | [03_baseline_forecasting](notebooks/03_baseline_forecasting.ipynb) | Naive and seasonal naive baselines | A3.2 |
-| [04_model_implementation](notebooks/04_model_implementation.ipynb) | SES, raw and deseasonalized | A3.2 |
+| [04_model_implementation](notebooks/04_model_implementation.ipynb) | SES, ARIMA and SARIMA | A3.2 |
 | [05_model_evaluation](notebooks/05_model_evaluation.ipynb) | Rolling validation, selection, test | A3.3 |
 | [06_final_forecast](notebooks/06_final_forecast.ipynb) | 12-month forecast and intervals | A4.1 / A4.2 |
 
@@ -126,6 +134,7 @@ The notebooks write tables to `results/` and plots to `results/figures/`. See [r
 
 ## Project documents
 - [Project proposal](docs/project_proposal.md)
+- [Explain your reasoning](docs/reasoning.md)
 - [Checkpoint checklist](docs/checkpoint_checklist.md)
 - [Team contributions](docs/team_contributions.md)
 - [Presentation outline](docs/presentation_outline.md)

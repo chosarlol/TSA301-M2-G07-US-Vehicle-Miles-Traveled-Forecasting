@@ -26,7 +26,7 @@
 
 ## Methods
 - **Baselines:** naive and seasonal naive.
-- **Candidates:** SES on the raw and deseasonalized series. Seasonal naive with drift and Holt's damped trend were added at A3.3 because the earlier models forecast too low.
+- **Candidates:** SES on the raw and deseasonalized series. Seasonal naive with drift and Holt's damped trend were added at A3.3 because the earlier models forecast too low. ARIMA and SARIMA were added after they were taught on 23 December 2026.
 
 ## Team roles
 See the [team table](../README.md#team) and [team contributions](team_contributions.md).
