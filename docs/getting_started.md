@@ -1,30 +1,33 @@
-# Getting started — TSA301 M2 project scaffold
-
-## GitHub setup
-1. Extract `TSA301_M2_GitHub_Project_Scaffold_v6.zip`.
-2. One group member creates a repository, e.g. `TSA301-M2-G01-Crop-Price-Forecasting`, and invites teammates. Give the lecturer access.
-3. Upload the contents of `tsa301-project/`, including `.gitignore`, to the repository root. Do not upload the ZIP itself or the separate learning package.
-4. Use individual GitHub accounts, document meaningful contributions and record a commit SHA or dated tag for each checkpoint. Do not commit secrets, personal data or restricted datasets.
+# Getting started
 
 ## Local Jupyter
-From the repository root:
 ```sh
+git clone https://github.com/chosarlol/TSA301-M2-G07-US-Vehicle-Miles-Traveled-Forecasting.git
+cd TSA301-M2-G07-US-Vehicle-Miles-Traveled-Forecasting
 python -m pip install -r requirements.txt
 jupyter notebook
 ```
-Open `notebooks/project/` and complete notebooks in order. The setup cell locates the repository root. Use the separate Learning Materials ZIP for practice. Document how to retrieve and prepare your own data and how to reproduce your results.
+Open `notebooks/` and run the notebooks in number order. The setup cell finds the repository root, and the data is already in `data/raw/`.
 
-## Google Colab alternative
-Upload the scaffold ZIP to Colab and run:
+Tested with Python 3.14.0, pandas 2.3.3, numpy 2.3.5, matplotlib 3.10.8 and statsmodels 0.14.6.
+
+## Google Colab
+Run this in the first cell of the notebook:
 ```python
-from zipfile import ZipFile
-from pathlib import Path
-import os
-with ZipFile('/content/TSA301_M2_GitHub_Project_Scaffold_v6.zip') as z:
-    z.extractall('/content')
-os.chdir('/content/tsa301-project')
+!git clone https://github.com/chosarlol/TSA301-M2-G07-US-Vehicle-Miles-Traveled-Forecasting.git
+%cd TSA301-M2-G07-US-Vehicle-Miles-Traveled-Forecasting
+%pip install -r requirements.txt
 ```
-Install dependencies with `%pip install -r requirements.txt`. Open or upload the project notebook and ensure its runtime has the extracted repository and correct working directory. If using a different repository ZIP, adjust the path. Colab runtimes are temporary; save notebooks and outputs back to GitHub. Never upload restricted data to an unauthorized service.
+If the repository is private, upload its ZIP and extract it instead. Colab storage is temporary, so download anything you want to keep.
 
-## Learning and reproducibility
-Use the separately distributed examples for practice. Do not submit fictional practice outputs. Complete your own TODOs, justify choices, record exact versions, and verify your workflow from a fresh repository copy. Follow Final Project Guide v5 and its rubrics. See `scaffold_workflow.md`.
+## Which notebook needs which
+| Notebook | Needs |
+|---|---|
+| 01, 02, 03, 05 | Only the raw CSV |
+| 04 | `results/validation_predictions.csv` |
+| 06 | `results/validation_errors_selected.csv`, written by 05 |
+
+## Common problems
+- **"Open the extracted repository..."**: Jupyter was started outside the repository. Start it from the repository root.
+- **Notebook 04 reports `validation_predictions.csv is missing`**: known issue. The current notebook 03 does not create this file. See [Known issues](../README.md#known-issues).
+- **"No module named ..."**: the notebook kernel uses a different Python from the one where you installed the packages.
