@@ -7,31 +7,38 @@ Project Scaffold v6 (assessed work only) — companion to the TSA301 Final Proje
 ## Project overview
 A transport planner or road agency needs a 12-month-ahead estimate of road travel demand (vehicle miles traveled) to support planning. This project compares forecasting methods on monthly US data, using chronological validation.
 
-## Team
+# Team
 | Name | GitHub username | Primary responsibility |
-|Sreng Thormiteytechosar|chosarlol|Data lead|
-| (member 2) | (username) | EDA lead |
-| (member 3) | (username) | Baseline lead |
-| (member 4) | (username) | Modelling lead |
-| (member 5) | (username) | Evaluation lead |
-| (member 6) | (username) | GitHub and documentation lead |
+| Sreng Thormiteytechosar | chosarlol | Data lead |
+| Eng Soeunphirak | esphirak | EDA lead |
+| Eang Leangseang | seangcha | Baseline lead |
+| Meu Panharathanak | meupanharathanak | Modelling lead |
+| Seng kimhour | KimhourSeng | Evaluation lead |
+| Sov Kenpagna | sovkenpagna-cmyk | GitHub and documentation lead |
+
 
 ## Data and forecasting task
-- Source, licence and access date: FRED (U.S. Federal Highway Administration), https://fred.stlouisfed.org/series/TRFVOLUSM227NFWA, accessed (date)
-- Time index, units and frequency: monthly, millions of miles
-- Target variable: monthly vehicle miles traveled
+- Source, licence and access date: FRED (U.S. Federal Highway Administration), https://fred.stlouisfed.org/series/TRFVOLUSM227NFWA, public domain with citation requested, accessed 23 December 2026
+- Time index, units and frequency: monthly (first of the month), millions of miles, not seasonally adjusted
+- Target variable: total monthly vehicle miles traveled, all US highways
 - Forecast horizon (number of periods): 12 months
 - Expected use of forecast: road travel demand planning
-- Data quality and limitations: (fill in after your checks, e.g. COVID-19 drop in 2020)
+- Data quality and limitations: (your findings: first and last month, number of observations, missing months, the COVID-19 drop in 2020; total VMT only, no split by vehicle type)
 
 ## Methodology
-[EDA, preprocessing, baseline, selected model(s), chronological validation and leakage safeguards. Explain changes as you learn.]
+- **Split:** chronological. Test = last 12 months (reserved, not used at A3.2), validation = the 12 months before, train = all earlier months. Exact dates are in `data/processed/split_record.csv`.
+- **Baselines:** naive (last value) and seasonal naive (same month last year, from training data only).
+- **Additional model:** simple exponential smoothing (SES), on the raw series and on a deseasonalized series.
+- **Leakage safeguards:** no shuffling; seasonal indices and parameters are estimated on training data only; the test period is untouched.
+- **Metrics:** MAE and RMSE in millions of miles.
 
 ## Results
 | Model | Validation MAE | Validation RMSE | Test MAE | Test RMSE |
 |---|---:|---:|---:|---:|
-| Naive baseline | | | | |
-| Selected model | | | | |
+| Naive baseline | (from csv) | (from csv) | not evaluated | not evaluated |
+| Seasonal naive | (from csv) | (from csv) | not evaluated | not evaluated |
+| SES (raw) | (from csv) | (from csv) | not evaluated | not evaluated |
+| SES (deseasonalized) | (from csv) | (from csv) | not evaluated | not evaluated |
 
 [Compare models using identical evaluation timestamps, horizon and information available at forecast time. Interpret the results and link to plots.]
 
@@ -49,7 +56,9 @@ A transport planner or road agency needs a 12-month-ahead estimate of road trave
 See [team contributions](docs/team_contributions.md).
 
 ## References and AI use
-[Acknowledge data, external code, tutorials, tools and AI assistance; explain how outputs were verified.]
+- Data: U.S. Federal Highway Administration, Vehicle Miles Traveled [TRFVOLUSM227NFWA], retrieved from FRED, Federal Reserve Bank of St. Louis, accessed 23 December 2026.
+- Methods: Hyndman & Athanasopoulos, Forecasting: Principles and Practice (3rd ed.); statsmodels documentation.
+- AI assistance: Claude (Anthropic) helped draft notebook code and documentation. The team ran the notebooks, checked the split dates and the metrics, and each member can explain the code.
 
 ## Topic registration — 11 December 2026
 Check the class registration list. Submit one preferred and one alternative topic, with category, source link, target, frequency, horizon and intended decision. Maximum two groups per category; no substantially identical dataset, target and objective combinations. First suitable proposal receives priority. Status: Pending / Approved / Revise. Target approval by 15 December. While waiting, inspect candidate data, reserve test dates and set up GitHub; do not finalize models until approval. If still pending at A3.1, submit your best candidate and flag its status. Registration adds no marks. Use the lecturer-announced channel.
