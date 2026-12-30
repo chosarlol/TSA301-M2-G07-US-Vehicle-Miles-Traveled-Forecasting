@@ -39,7 +39,7 @@ Full record: [data/README.md](data/README.md).
 | Validation | 2024-10 to 2025-09 | 12 |
 | Test | 2025-10 to 2026-09 | 12 |
 
-Notebooks 01, 02, 04 and 05 use this split. Notebook 03 currently does not; see [Known issues](#known-issues).
+Notebooks 01 to 05 all use this split.
 
 **Models**
 
@@ -54,7 +54,7 @@ Notebooks 01, 02, 04 and 05 use this split. Notebook 03 currently does not; see 
 
 **Validation and selection.** Notebook 05 repeats the 12-month forecast from 229 monthly origins (2005-09 to 2024-09) and refits every model each time. The rule was to pick the lowest mean MAE over the 194 origins whose target months do not overlap January 2020 to December 2021. The choice was then frozen and evaluated on the test period.
 
-**Leakage safeguards in notebooks 04 and 05.** There is no shuffling, and seasonal indices, drift and smoothing parameters use only data up to each origin.
+**Leakage safeguards.** There is no shuffling, and seasonal indices, drift and smoothing parameters use only data up to each origin.
 
 **Metrics.** MAE (primary) and RMSE, in millions of miles.
 
@@ -102,13 +102,6 @@ Notebook 06 applies the frozen method to all 681 months.
 
 **Next improvements:** re-estimate drift on a COVID-free window and validate it with a new held-out period; compare seasonal ARIMA once it has been taught; test whether the seasonal pattern is changing.
 
-## Known issues
-Found on 30 December 2026 by running the notebooks in order from a clean copy.
-
-1. **Notebook 04 stops on a clean run.** It needs `results/validation_predictions.csv`, which the current notebook 03 does not create. Notebooks 05 and 06 do not depend on 03 or 04 and run correctly.
-2. **Notebook 03 uses a different split.** It validates on January 2024 to December 2025, which includes three months of the project's test period (October to December 2025). Its results are therefore not comparable with the table above and are not used there.
-3. **Notebook 03's saved output came from a different data file.** That file ended in October 2026. With the committed CSV, MAE is 3,592.96 and RMSE is 4,190.80, not the 3,597.17 and 4,192.80 written in the notebook.
-
 ## Repository setup and reproduction
 ```sh
 git clone https://github.com/chosarlol/TSA301-M2-G07-US-Vehicle-Miles-Traveled-Forecasting.git
@@ -116,7 +109,7 @@ cd TSA301-M2-G07-US-Vehicle-Miles-Traveled-Forecasting
 python -m pip install -r requirements.txt
 jupyter notebook
 ```
-Run the notebooks in `notebooks/` in number order. Notebook 06 needs a file written by 05. Colab steps are in [docs/getting_started.md](docs/getting_started.md).
+Run the notebooks in `notebooks/` in number order: 04 needs a file written by 03, and 06 needs one written by 05. All six ran in order from a clean copy on 30 December 2026. Colab steps are in [docs/getting_started.md](docs/getting_started.md).
 
 Tested with Python 3.14.0, pandas 2.3.3, numpy 2.3.5, matplotlib 3.10.8 and statsmodels 0.14.6.
 
@@ -124,12 +117,12 @@ Tested with Python 3.14.0, pandas 2.3.3, numpy 2.3.5, matplotlib 3.10.8 and stat
 |---|---|---|
 | [01_data_exploration](notebooks/01_data_exploration.ipynb) | Data checks, trend, seasonality, COVID-19 | A3.1 |
 | [02_data_preparation](notebooks/02_data_preparation.ipynb) | Preparation and split | A3.2 |
-| [03_baseline_forecasting](notebooks/03_baseline_forecasting.ipynb) | Seasonal naive baseline | A3.2 |
+| [03_baseline_forecasting](notebooks/03_baseline_forecasting.ipynb) | Naive and seasonal naive baselines | A3.2 |
 | [04_model_implementation](notebooks/04_model_implementation.ipynb) | SES, raw and deseasonalized | A3.2 |
 | [05_model_evaluation](notebooks/05_model_evaluation.ipynb) | Rolling validation, selection, test | A3.3 |
 | [06_final_forecast](notebooks/06_final_forecast.ipynb) | 12-month forecast and intervals | A4.1 / A4.2 |
 
-The notebooks write tables to `results/` and plots to `results/figures/`. These files are not committed yet, so run the notebooks to create them. See [results/README.md](results/README.md).
+The notebooks write tables to `results/` and plots to `results/figures/`. See [results/README.md](results/README.md).
 
 ## Project documents
 - [Project proposal](docs/project_proposal.md)

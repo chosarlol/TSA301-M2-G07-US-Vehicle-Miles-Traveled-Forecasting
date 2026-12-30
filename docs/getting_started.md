@@ -24,10 +24,10 @@ If the repository is private, upload its ZIP and extract it instead. Colab stora
 | Notebook | Needs |
 |---|---|
 | 01, 02, 03, 05 | Only the raw CSV |
-| 04 | `results/validation_predictions.csv` |
+| 04 | `results/validation_predictions.csv`, written by 03 |
 | 06 | `results/validation_errors_selected.csv`, written by 05 |
 
 ## Common problems
 - **"Open the extracted repository..."**: Jupyter was started outside the repository. Start it from the repository root.
-- **Notebook 04 reports `validation_predictions.csv is missing`**: known issue. The current notebook 03 does not create this file. See [Known issues](../README.md#known-issues).
+- **"Run notebook 03 first" or "Run notebook 05 first"**: a file from an earlier notebook is missing. Run the notebooks in number order.
 - **"No module named ..."**: the notebook kernel uses a different Python from the one where you installed the packages.
