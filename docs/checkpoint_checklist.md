@@ -32,19 +32,18 @@ Notebook 05.
 - [x] Disclosed that the first version, without SARIMA, had already used the test year
 - [x] MAE, RMSE, comparison table, plots, residual checks, limitations and decision use
 - [ ] Contributions checked by every member — _confirm_
-- [x] A3.3 tag recorded: `checkpoint-3` (`30286a1`), pushed. It holds the first version, without ARIMA and SARIMA
-- [ ] ARIMA/SARIMA update committed
-- [ ] Notebook 05 run to the end and saved (the saved copy has no execution numbers)
+- [x] ARIMA/SARIMA update committed
+- [x] Notebook 05 run to the end and saved
+- [x] A3.3 tags: `checkpoint-3` (`30286a1`) is the first version, without SARIMA. `checkpoint-3-v2` (`397759c`) has SARIMA, but notebooks 05 and 06 were not fully run. Use `checkpoint-3-final` for the finished version
 
 ## A4.1 / A4.2 — due 6 Jan 2027 (20% + 10%)
 Notebook 06 and the full workflow.
 - [x] README, data record, dependency versions and run order
 - [x] Forecast dates, units, decision, uncertainty and limitations explained
 - [x] AI assistance and data sources acknowledged
-- [ ] Notebook 06 rerun after notebook 05 (the saved copy stops with an error)
-- [ ] Updated `results/model_comparison.csv`, `results/forecasts.csv` and figures committed (`30286a1` has the first version)
-- [x] `docs/presentation.pptx` and `docs/presentation.pdf` created with the SARIMA results (17 slides)
-- [ ] Presentation files committed
+- [x] Notebook 06 run after notebook 05, with no errors (total 3,338,931)
+- [x] `results/model_comparison.csv`, `results/forecasts.csv` and figures committed; they match the clean-copy run
+- [x] `docs/presentation.pdf` committed, with the SARIMA results (17 slides)
 - [x] Full workflow, including ARIMA and SARIMA, runs from a clean copy (30 December 2026)
 - [ ] Lecturer has access; final commit or tag recorded — _confirm_
 - [ ] Every member prepared for the individual defence — _confirm_
