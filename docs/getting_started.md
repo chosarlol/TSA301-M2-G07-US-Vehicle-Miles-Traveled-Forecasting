@@ -11,6 +11,13 @@ Open `notebooks/` and run the notebooks in number order. The setup cell finds th
 
 Tested with Python 3.14.0, pandas 2.3.3, numpy 2.3.5, matplotlib 3.10.8 and statsmodels 0.14.6.
 
+## Streamlit app
+From the repository root, after installing the requirements:
+```sh
+python -m streamlit run app/streamlit_app.py
+```
+Press Ctrl+C in the terminal to stop it.
+
 ## Google Colab
 Run this in the first cell of the notebook:
 ```python

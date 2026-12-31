@@ -132,6 +132,14 @@ Tested with Python 3.14.0, pandas 2.3.3, numpy 2.3.5, matplotlib 3.10.8 and stat
 
 The notebooks write tables to `results/` and plots to `results/figures/`. See [results/README.md](results/README.md).
 
+## Streamlit app
+```sh
+python -m streamlit run app/streamlit_app.py
+```
+The app opens in the browser and reads the saved files in `data/` and `results/`, so the notebooks do not need to be run first. Its pages show the final forecast, the data, the comparison of the 12 models, and the method and limits. "Try a forecast" refits chosen models from any month since September 2005.
+
+`python app/check_app.py` checks that the app's models reproduce the results of notebooks 05 and 06. Tested with streamlit 1.69.0 and plotly 7.3.0.
+
 ## Project documents
 - [Project proposal](docs/project_proposal.md)
 - [Explain your reasoning](docs/reasoning.md)

@@ -4,3 +4,5 @@ matplotlib
 scikit-learn
 statsmodels
 jupyter
+streamlit>=1.69
+plotly
